@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css'%}">
+</head>
+<body>
+
+    <h1>Job Application Tracker</h1>
+
+    <div class="dashboard-stats">
+
+    <div class="stat-card">
+        <h3>Total Applications</h3>
+        <p>{{ total_applications }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Applied</h3>
+        <p>{{ applied_count }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Interview</h3>
+        <p>{{ interview_count }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Rejected</h3>
+        <p>{{ rejected_count }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Selected</h3>
+        <p>{{ selected_count }}</p>
+    </div>
+
+    </div>
+     
+    <div class="toolbar">
+
+    <form method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search company name..."
+            value="{{ request.GET.search }}"
+        >
+
+        <select name="status">
+            <option value="">All Status</option>
+
+            <option value="Applied"
+                {% if request.GET.status == 'Applied' %}selected{% endif %}>
+                Applied
+            </option>
+
+            <option value="Interview"
+                {% if request.GET.status == 'Interview' %}selected{% endif %}>
+                Interview
+            </option>
+
+            <option value="Rejected"
+                {% if request.GET.status == 'Rejected' %}selected{% endif %}>
+                Rejected
+            </option>
+
+            <option value="Selected"
+                {% if request.GET.status == 'Selected' %}selected{% endif %}>
+                Selected
+            </option>
+        </select>
+
+        <button type="submit">Search & Filter</button>
+
+    </form>
+
+    <div class="toolbar-actions">
+
+        <a href="{% url 'home' %}" class="clear-btn">
+            Clear Search
+        </a>
+
+        <a href="{% url 'add_application' %}" class="add-btn">
+            + Add New Application
+        </a>
+
+    </div>
+
+    </div>
+
+    <table class="application-table">
+    <tr>
+        <th>Company</th>
+        <th>Job Title</th>
+        <th>Applied date</th>
+        <th>Status</th>
+        <th>job url</th>
+        <th>Action</th>
+    </tr>
+    {% for application in applications %}
+    <tr>
+        <td>{{application.company_name}}</td>
+        <td>{{application.job_title}}</td>
+        <td>{{application.applied_date}}</td>
+        <td>{{application.status}}</td>
+        <td>{{application.job_url}}</td>
+        <td>
+             <a href="{% url 'edit_application' application.id %}">Edit</a>
+             <a href="{% url 'delete_application' application.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No job application found.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+ 
+ <div class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?search={{ request.GET.search|urlencode }}&status={{ request.GET.status|urlencode }}&page=1">First</a>
+
+        <a href="?search={{ request.GET.search|urlencode }}&status={{ request.GET.status|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?search={{ request.GET.search|urlencode }}&status={{ request.GET.status|urlencode }}&page={{ page_obj.next_page_number }}">Next</a>
+
+        <a href="?search={{ request.GET.search|urlencode }}&status={{ request.GET.status|urlencode }}&page={{ page_obj.paginator.num_pages }}">Last</a>
+    {% endif %}
+
+ </div>
+
+
+    <p>Welcome to my first Django website!</p>
+
+    <h2>Track your job applications easily.</h2>
+
+</body>
+</html>

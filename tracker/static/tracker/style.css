@@ -1,0 +1,379 @@
+
+body {
+    background-color: #f0f4f8;
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+h1 {
+    color: #2563eb;
+    text-align: center;
+}
+
+p {
+    color: #444444;
+    font-size: 18px;
+    text-align: center;
+}
+
+h2 {
+    color: #16a34a;
+    text-align: center;
+}
+.application-table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+}
+
+.application-table th,
+.application-table td {
+    border: 1px solid #dddddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.application-table th {
+    background-color: #2563eb;
+    color: white;
+}
+
+.application-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.application-table tr:hover {
+    background-color: #dbeafe;
+}
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 90%;
+    margin: 25px auto;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+    color: #555555;
+    font-size: 16px;
+}
+
+.stat-card p {
+    color: #2563eb;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Dashboard Buttons */
+
+button,
+.btn {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+button:hover,
+.btn:hover {
+    background-color: #1e40af;
+}
+
+/* Add Application Button */
+
+.add-btn {
+    display: inline-block;
+    background-color: #16a34a;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.add-btn:hover {
+    background-color: #15803d;
+}
+/* Table Improvements */
+
+.application-table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.application-table th {
+    background-color: #1e40af;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.application-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.application-table tr:hover {
+    background-color: #eff6ff;
+}
+
+.application-table a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.application-table a:hover {
+    text-decoration: underline;
+}
+/* Form Styling */
+
+.form-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.form-container label {
+    font-weight: bold;
+    color: #374151;
+}
+
+.form-container h1 {
+    text-align: center;
+    color: #1e40af;
+}
+@media (max-width: 600px) {
+
+    .application-table {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    .application-table th,
+    .application-table td {
+        padding: 7px;
+    }
+
+    .form-container {
+        width: 90%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+        width: 95%;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+}
+/* Dashboard Toolbar */
+
+.toolbar {
+    width: 90%;
+    margin: 25px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.search-form input,
+.search-form select {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.search-form button {
+    padding: 12px 20px;
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.clear-btn {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.clear-btn:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form input,
+    .search-form select,
+    .search-form button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+/* Delete Confirmation Page */
+
+.delete-container {
+    width: 90%;
+    max-width: 450px;
+    margin: 100px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.delete-container h1 {
+    color: #dc2626;
+}
+
+.delete-container p {
+    color: #4b5563;
+    font-size: 17px;
+}
+
+.warning-text {
+    color: #dc2626 !important;
+    font-weight: bold;
+}
+
+.delete-btn {
+    background-color: #dc2626;
+    margin: 15px 0;
+}
+
+.delete-btn:hover {
+    background-color: #991b1b;
+}
+
+.cancel-btn {
+    display: inline-block;
+    color: #2563eb;
+    text-decoration: none;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.cancel-btn:hover {
+    text-decoration: underline;
+}
+/* Login Page */
+
+.login-container {
+    width: 90%;
+    max-width: 420px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.login-container h1 {
+    text-align: center;
+    color: #1e40af;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.register-text a,
+.back-link {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+}

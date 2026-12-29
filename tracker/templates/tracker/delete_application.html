@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Job Application</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+<body>
+
+    <div class="delete-container">
+
+        <h1>Delete Application?</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ application.company_name }}</strong>?
+        </p>
+
+        <p class="warning-text">
+            This action cannot be undone.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="delete-btn">
+                Yes, Delete
+            </button>
+        </form>
+
+        <a href="{% url 'home' %}" class="cancel-btn">
+            Cancel and Go Back
+        </a>
+
+    </div>
+
+</body>
+</html>
