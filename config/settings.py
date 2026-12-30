@@ -159,6 +159,8 @@ SECURE_SSL_REDIRECT = os.environ.get(
     "DJANGO_SECURE_SSL_REDIRECT", "False"
 ) == "True"
 
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 SESSION_COOKIE_SECURE = os.environ.get(
     "DJANGO_SESSION_COOKIE_SECURE", "False"
 ) == "True"
